@@ -1,0 +1,4 @@
+﻿,Akurasi (%),Precision macro,Recall macro,F1 macro,Balanced accuracy
+Decision Tree,38.462,0.443,0.371,0.364,0.371
+KNN,46.154,0.465,0.479,0.448,0.479
+Baseline,50.0,0.167,0.333,0.222,0.333
