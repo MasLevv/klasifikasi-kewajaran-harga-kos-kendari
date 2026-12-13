@@ -1,6 +1,6 @@
 """Forward chaining dan Certainty Factor untuk kewajaran harga kos mahasiswa Kendari."""
 
-# Bobot fasilitas berdasarkan penilaian pakar (nilai guna bagi penghuni)
+# Bobot fasilitas berdasarkan heuristik perancang dan kegunaan bagi penghuni
 BOBOT_FASILITAS = {
     "AC": 3, "Kamar mandi dalam": 2, "Perabot (kasur/lemari)": 2,
     "Wifi": 1, "Listrik": 1, "Air": 1, "Dapur bersama": 1,
@@ -40,16 +40,18 @@ ATURAN = [
     ("I1", {"_isi_buruk": True}, "isi", "buruk", 1.0),
     ("I2", {"_isi_sedang": True}, "isi", "sedang", 1.0),
     ("I3", {"_isi_baik": True}, "isi", "baik", 1.0),
+
     # Tahap 2: membandingkan harga dengan isi
     ("R1", {"harga": "tinggi", "isi": "buruk"}, "kelas", "Mahal", 0.85),
     ("R2", {"harga": "tinggi", "isi": "sedang"}, "kelas", "Mahal", 0.75),
     ("R3", {"harga": "tinggi", "isi": "baik"}, "kelas", "Wajar", 0.55),
-    ("R4", {"harga": "sedang", "isi": "buruk"}, "kelas", "Wajar", 0.50),
+    ("R4", {"harga": "sedang", "isi": "buruk"}, "kelas", "Mahal", 0.50),
     ("R5", {"harga": "sedang", "isi": "sedang"}, "kelas", "Wajar", 0.70),
     ("R6", {"harga": "sedang", "isi": "baik"}, "kelas", "Murah", 0.65),
     ("R7", {"harga": "rendah", "isi": "buruk"}, "kelas", "Wajar", 0.50),
     ("R8", {"harga": "rendah", "isi": "sedang"}, "kelas", "Murah", 0.50),
     ("R9", {"harga": "rendah", "isi": "baik"}, "kelas", "Murah", 0.80),
+
     # Tahap 2: aturan pendukung dengan premis lebih terbatas; CF awal lebih rendah
     ("R10", {"harga": "tinggi", "ukuran": "kecil"}, "kelas", "Mahal", 0.30),
     ("R11", {"harga": "rendah", "kondisi": "terawat"}, "kelas", "Murah", 0.30),
@@ -143,16 +145,30 @@ def forward_chaining(fakta, cf_aturan=None):
     kelas = kandidat[0]
     return kelas, cf_tertinggi, cf_kelas, menyala, memori
 
+
 def gabungkan(kelas_model, prob_model, kelas_aturan, cf_aturan):
     """Menggabungkan hasil model dan aturan menjadi satu keputusan."""
     if kelas_aturan is None:
-        return {"status": "Hanya model", "kelas": kelas_model,
-                "keyakinan": round(float(prob_model), 3)}
-    if kelas_model == kelas_aturan:
-        # rata-rata, karena model dan aturan memakai fitur yang sama (bukan bukti independen)
-        return {"status": "Sepakat", "kelas": kelas_model,
-                "keyakinan": round(float((prob_model + cf_aturan) / 2), 3)}
-    return {"status": "Perlu ditinjau", "kelas": None, "keyakinan": None,
-            "model": kelas_model, "aturan": kelas_aturan}
+        return {
+            "status": "Hanya model",
+            "kelas": kelas_model,
+            "keyakinan": round(float(prob_model), 3)
+        }
 
+    if kelas_model == kelas_aturan:
+        # Rata-rata, karena model dan aturan memakai fitur yang sama
+        # (bukan bukti independen).
+        return {
+            "status": "Sepakat",
+            "kelas": kelas_model,
+            "keyakinan": round(float((prob_model + cf_aturan) / 2), 3)
+        }
+
+    return {
+        "status": "Perlu ditinjau",
+        "kelas": None,
+        "keyakinan": None,
+        "model": kelas_model,
+        "aturan": kelas_aturan
+    }
 
