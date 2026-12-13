@@ -1,9 +1,9 @@
+
 """Aplikasi demo: Klasifikasi Kewajaran Harga Kos Mahasiswa Kendari.
 
 Menggabungkan Decision Tree + KNN (machine learning) dengan
 Forward Chaining + Certainty Factor (AI klasik).
 """
-
 import json
 import sys
 from pathlib import Path
@@ -14,8 +14,7 @@ import streamlit as st
 
 BASE = Path(__file__).parent
 sys.path.insert(0, str(BASE))
-
-import rules  # noqa: E402
+import rules  # noqa: E402  (rules.py berada di folder yang sama)
 
 URUTAN_KELAS = ["Murah", "Wajar", "Mahal"]
 HARGA_MIN_DATA, HARGA_MAKS_DATA = 300000, 1500000
@@ -32,7 +31,6 @@ st.set_page_config(
 def muat_sumber():
     """Memuat model, encoder, fitur, dan CF hasil kalibrasi notebook."""
     cf_path = BASE / "cf_terkalibrasi.json"
-
     if not cf_path.exists():
         raise FileNotFoundError(
             "cf_terkalibrasi.json tidak ditemukan. Jalankan notebook untuk "
@@ -51,7 +49,6 @@ def muat_sumber():
 def olah_fitur(d, kamus):
     """Sama dengan olah_fitur pada notebook (18 fitur)."""
     o = pd.DataFrame(index=d.index)
-
     o["jarak"] = d["jarak"].map(kamus["peta_jarak"])
     o["harga_sewa"] = d["harga_sewa"]
     o["ukuran_kamar"] = d["ukuran_kamar"].map(kamus["peta_ukuran"])
@@ -69,14 +66,12 @@ def olah_fitur(d, kamus):
     kol_f = [c for c in o.columns if c.startswith("f_")]
     o["jumlah_fasilitas"] = o[kol_f].sum(axis=1)
     o["harga_per_fasilitas"] = o["harga_sewa"] / (1 + o["jumlah_fasilitas"])
-
     return o
 
 
 def analisis(masukan, sumber, cf_aturan):
     """Menjalankan model, aturan, dan penggabungan untuk satu input."""
     kamus = sumber["kamus"]
-
     baris = pd.DataFrame([{
         "jarak": masukan["jarak"],
         "harga_sewa": masukan["harga"],
@@ -92,7 +87,6 @@ def analisis(masukan, sumber, cf_aturan):
     # Machine Learning: rata-rata probabilitas Decision Tree dan KNN.
     kelas_dt = list(sumber["dt"].classes_)
     kelas_knn = list(sumber["knn"].classes_)
-
     if kelas_dt != kelas_knn:
         raise ValueError(
             "Urutan kelas Decision Tree dan KNN berbeda. Periksa artefak model."
@@ -101,7 +95,6 @@ def analisis(masukan, sumber, cf_aturan):
     p_dt = sumber["dt"].predict_proba(X)[0]
     p_knn = sumber["knn"].predict_proba(X)[0]
     p_gab = (p_dt + p_knn) / 2
-
     idx = int(p_gab.argmax())
     kelas_model, prob_model = kelas_dt[idx], float(p_gab[idx])
 
@@ -146,10 +139,7 @@ def analisis(masukan, sumber, cf_aturan):
         "pred_knn": sumber["knn"].predict(X)[0],
         "kelas_model": kelas_model,
         "prob_model": prob_model,
-        "fakta": {
-            k: v for k, v in fakta.items()
-            if not k.startswith("_")
-        },
+        "fakta": {k: v for k, v in fakta.items() if not k.startswith("_")},
         "isi": memori.get("isi"),
         "kelas_aturan": kelas_aturan,
         "cf": cf,
@@ -175,12 +165,7 @@ aturan_kelas_ids = [
     id_ for id_, _, attr, _, _ in rules.ATURAN
     if attr == "kelas"
 ]
-
-cf_hilang = [
-    id_ for id_ in aturan_kelas_ids
-    if id_ not in sumber["cf"]
-]
-
+cf_hilang = [id_ for id_ in aturan_kelas_ids if id_ not in sumber["cf"]]
 if cf_hilang:
     st.error(
         "File cf_terkalibrasi.json belum lengkap. Aturan yang belum memiliki "
@@ -188,11 +173,9 @@ if cf_hilang:
     )
     st.stop()
 
-
 # ---------------------------------------------------------------- sidebar: ubah CF
 with st.sidebar:
     st.header("Ubah nilai CF aturan")
-
     st.caption(
         "Slider mengatur kekuatan dukungan setiap aturan. Nilai 0 berarti "
         "aturan tidak memberikan dukungan terhadap kelas. Nilai awal berasal "
@@ -206,7 +189,6 @@ with st.sidebar:
             continue
 
         nilai_default = float(sumber["cf"].get(id_, cf_awal))
-
         cf_aturan[id_] = st.slider(
             rules.teks_aturan(id_),
             min_value=0.0,
@@ -221,20 +203,16 @@ with st.sidebar:
         "atau bersihkan cache Streamlit."
     )
 
-
 # ---------------------------------------------------------------- judul
 st.title("🏠 Kewajaran Harga Kos Mahasiswa Kendari")
-
 st.caption(
     "Klasifikasi Murah / Wajar / Mahal dengan Decision Tree dan KNN, dipadukan "
     "dengan Forward Chaining dan Certainty Factor. Proyek Final Kecerdasan Buatan."
 )
 
-
 # ---------------------------------------------------------------- form input
 with st.form("form_kos"):
     st.subheader("Data kos")
-
     k1, k2 = st.columns(2)
 
     with k1:
@@ -245,13 +223,11 @@ with st.form("form_kos"):
             value=600000,
             step=25000,
         )
-
         jarak = st.selectbox(
             "Jarak ke tempat beraktivitas utama",
             list(kamus["peta_jarak"].keys()),
             index=1,
         )
-
         ukuran = st.selectbox(
             "Perkiraan ukuran kamar",
             list(kamus["peta_ukuran"].keys()),
@@ -264,12 +240,10 @@ with st.form("form_kos"):
             list(kamus["peta_kondisi"].keys()),
             index=1,
         )
-
         tipe = st.selectbox(
             "Tipe penghuni kos",
             ["Putra", "Putri", "Campur"],
         )
-
         fasilitas = st.multiselect(
             "Fasilitas yang sudah termasuk dalam harga sewa",
             kamus["daftar_fasilitas"],
@@ -277,7 +251,6 @@ with st.form("form_kos"):
         )
 
     dikirim = st.form_submit_button("Analisis")
-
 
 if dikirim:
     st.session_state["masukan"] = {
@@ -289,11 +262,9 @@ if dikirim:
         "fasilitas": list(fasilitas),
     }
 
-
 # ---------------------------------------------------------------- hasil
 if "masukan" not in st.session_state:
     st.info("Isi data kos di atas, lalu klik **Analisis**.")
-
 else:
     masukan = st.session_state["masukan"]
     hasil = analisis(masukan, sumber, cf_aturan)
@@ -307,20 +278,17 @@ else:
         )
 
     st.subheader("Keputusan sistem")
-
     if kp["status"] == "Sepakat":
         st.success(
             f"**{kp['kelas']}**. Model dan aturan sepakat. "
             f"Tingkat dukungan sistem: {kp['keyakinan']:.2f}"
         )
-
     elif kp["status"] == "Perlu ditinjau":
         st.warning(
             f"**Perlu ditinjau.** Model menilai **{kp['model']}**, "
             f"sedangkan aturan menilai **{kp['aturan']}**. "
             "Dua pendekatan memberi hasil berbeda, jadi sistem tidak memaksakan satu kesimpulan."
         )
-
     else:
         st.info(
             f"**Hanya model.** {hasil['alasan_aturan']}. "
@@ -336,25 +304,20 @@ else:
 
     with kolom_model:
         st.subheader("Machine learning")
-
         st.write(f"Decision Tree: **{hasil['pred_dt']}**")
         st.write(f"KNN: **{hasil['pred_knn']}**")
-
         st.write(
             f"Rata-rata keduanya: **{hasil['kelas_model']}** "
             f"(probabilitas {hasil['prob_model']:.2f})"
         )
-
         grafik = pd.DataFrame(
             {"Probabilitas": hasil["p_gab"]},
             index=hasil["kelas"],
         ).loc[URUTAN_KELAS]
-
         st.bar_chart(grafik)
 
     with kolom_aturan:
         st.subheader("Forward chaining dan CF")
-
         st.write(
             f"Isi kos (fasilitas, kondisi, ukuran): **{hasil['isi']}**"
         )
@@ -369,7 +332,6 @@ else:
 
         if hasil["cf_kelas"]:
             st.write("CF gabungan tiap kelas:")
-
             tabel_cf = pd.DataFrame({
                 "CF": {
                     k: round(v, 3)
@@ -379,9 +341,7 @@ else:
                 k for k in URUTAN_KELAS
                 if k in hasil["cf_kelas"]
             ])
-
             st.dataframe(tabel_cf)
-
         else:
             st.caption("Belum ada kelas yang memperoleh dukungan CF positif.")
 
@@ -389,28 +349,23 @@ else:
             if hasil["menyala"]:
                 for id_ in hasil["menyala"]:
                     nilai_cf = float(cf_aturan.get(id_, 1.0))
-
                     if id_ in aturan_kelas_ids:
                         status_cf = (
                             "memberikan dukungan"
                             if nilai_cf > 0
                             else "tidak memberikan dukungan karena CF = 0"
                         )
-
                         st.write(
                             f"- {rules.teks_aturan(id_)} "
                             f"(CF {nilai_cf:.2f}; {status_cf})"
                         )
-
                     else:
                         st.write(f"- {rules.teks_aturan(id_)}")
-
             else:
                 st.write("Tidak ada aturan yang aktif.")
 
         with st.expander("Fakta yang diturunkan dari input"):
             st.write(hasil["fakta"])
-
 
 # ---------------------------------------------------------------- catatan
 with st.expander("Tentang sistem dan batasannya"):
@@ -429,3 +384,4 @@ with st.expander("Tentang sistem dan batasannya"):
         "- Hasil ini hanya alat bantu pertimbangan, **bukan keputusan**. "
         "Bandingkan juga dengan kondisi nyata dan penawaran kos lain."
     )
+
