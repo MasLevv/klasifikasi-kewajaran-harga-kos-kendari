@@ -1,0 +1,101 @@
+﻿jarak,harga_sewa,tipe_penghuni,ukuran_kamar,fasilitas,kondisi_bangunan,label_kewajaran
+Lebih dari 20 menit,550000.0,Putra,Sekitar 3x3 m,"Wifi, Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+5-10 menit,550000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+Kurang dari 5 menit,400000.0,Campur,Kurang dari 3x3 m (misalnya 2x3 m),"Air, Kamar mandi dalam, Parkir motor",Kurang terawat (ada kerusakan/kotor),Mahal
+5-10 menit,1000000.0,Putri,Lebih dari 3x4 m,"AC, Wifi, Air, Listrik, Kamar mandi dalam, Perabot (kasur/lemari), Dapur bersama, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Murah
+10-20 menit,750000.0,Campur,Lebih dari 3x4 m,"Wifi, Air, Listrik, Kamar mandi dalam, Perabot (kasur/lemari), Dapur bersama, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,550000.0,Putra,Sekitar 3x3 m,"Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Murah
+Kurang dari 5 menit,350000.0,Campur,Sekitar 3x3 m,"Air, Kamar mandi dalam, Parkir motor",Kurang terawat (ada kerusakan/kotor),Wajar
+Lebih dari 20 menit,550000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,500000.0,Putra,Sekitar 3x3 m,Kamar mandi dalam,"Cukup (layak, ada kekurangan kecil)",Mahal
+5-10 menit,750000.0,Putri,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Listrik, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+10-20 menit,1000000.0,Campur,Di atas 3x3 m sampai 3x4 m,"AC, Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Wajar
+Kurang dari 5 menit,500000.0,Campur,Sekitar 3x3 m,Parkir motor,"Cukup (layak, ada kekurangan kecil)",Mahal
+5-10 menit,500000.0,Campur,Sekitar 3x3 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Murah
+5-10 menit,550000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+Kurang dari 5 menit,550000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+5-10 menit,550000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+5-10 menit,650000.0,Campur,Sekitar 3x3 m,"Wifi, Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,500000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,550000.0,Campur,Sekitar 3x3 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+Kurang dari 5 menit,450000.0,Campur,Sekitar 3x3 m,"Wifi, Air, Kamar mandi dalam, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,600000.0,Putra,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,700000.0,Campur,Sekitar 3x3 m,"Wifi, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor",Kurang terawat (ada kerusakan/kotor),Mahal
+5-10 menit,650000.0,Putri,Lebih dari 3x4 m,"Wifi, Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+Kurang dari 5 menit,300000.0,Putra,Kurang dari 3x3 m (misalnya 2x3 m),"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor",Kurang terawat (ada kerusakan/kotor),Wajar
+10-20 menit,600000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+10-20 menit,500000.0,Campur,Sekitar 3x3 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+10-20 menit,650000.0,Putra,Sekitar 3x3 m,"Air, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+10-20 menit,550000.0,Campur,Sekitar 3x3 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+Lebih dari 20 menit,400000.0,Campur,Sekitar 3x3 m,"Air, Kamar mandi dalam, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,550000.0,Campur,Lebih dari 3x4 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+5-10 menit,500000.0,Putri,Sekitar 3x3 m,"Wifi, Air, Listrik, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,650000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Air, Listrik, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+10-20 menit,700000.0,Campur,Sekitar 3x3 m,"Wifi, Air, Listrik, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+Kurang dari 5 menit,400000.0,Campur,Sekitar 3x3 m,"Wifi, Air, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+5-10 menit,800000.0,Campur,Sekitar 3x3 m,"Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+10-20 menit,800000.0,Campur,Lebih dari 3x4 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+5-10 menit,550000.0,Putri,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Murah
+Kurang dari 5 menit,525000.0,Putri,Lebih dari 3x4 m,"Wifi, Air, Listrik, Kamar mandi dalam, Dapur bersama, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+Kurang dari 5 menit,600000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Wajar
+Kurang dari 5 menit,550000.0,Putra,Sekitar 3x3 m,"Wifi, Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+Kurang dari 5 menit,300000.0,Campur,Kurang dari 3x3 m (misalnya 2x3 m),"Air, Listrik, Kamar mandi dalam, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+5-10 menit,550000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,300000.0,Campur,Sekitar 3x3 m,Air,"Cukup (layak, ada kekurangan kecil)",Murah
+5-10 menit,1500000.0,Campur,Lebih dari 3x4 m,"AC, Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,550000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,650000.0,Campur,Sekitar 3x3 m,"Air, Kamar mandi dalam, Parkir motor",Kurang terawat (ada kerusakan/kotor),Mahal
+5-10 menit,550000.0,Campur,Lebih dari 3x4 m,"Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,600000.0,Campur,Lebih dari 3x4 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+Kurang dari 5 menit,600000.0,Campur,Sekitar 3x3 m,"Wifi, Air, Kamar mandi dalam","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,500000.0,Campur,Lebih dari 3x4 m,"Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+5-10 menit,600000.0,Campur,Sekitar 3x3 m,"Wifi, Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,550000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,550000.0,Campur,Kurang dari 3x3 m (misalnya 2x3 m),"Wifi, Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+Kurang dari 5 menit,600000.0,Campur,Sekitar 3x3 m,"Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+Kurang dari 5 menit,350000.0,Campur,Sekitar 3x3 m,"Air, Kamar mandi dalam","Cukup (layak, ada kekurangan kecil)",Murah
+Kurang dari 5 menit,400000.0,Campur,Sekitar 3x3 m,"Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+Kurang dari 5 menit,300000.0,Campur,Sekitar 3x3 m,"Wifi, Air, Listrik, Kamar mandi dalam, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+Lebih dari 20 menit,400000.0,Campur,Sekitar 3x3 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+10-20 menit,1000000.0,Campur,Di atas 3x3 m sampai 3x4 m,"AC, Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Wajar
+Kurang dari 5 menit,600000.0,Putri,Sekitar 3x3 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Wajar
+10-20 menit,700000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor",Kurang terawat (ada kerusakan/kotor),Mahal
+Kurang dari 5 menit,600000.0,Campur,Lebih dari 3x4 m,"Kamar mandi dalam, Tempat jemur pakaian","Cukup (layak, ada kekurangan kecil)",Wajar
+Kurang dari 5 menit,300000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Murah
+5-10 menit,1000000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+10-20 menit,400000.0,Putra,Sekitar 3x3 m,"Wifi, Air, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+5-10 menit,500000.0,Putra,Sekitar 3x3 m,Kamar mandi dalam,"Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,350000.0,Campur,Sekitar 3x3 m,"Air, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+Lebih dari 20 menit,500000.0,Putra,Sekitar 3x3 m,"Air, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+10-20 menit,1000000.0,Campur,Di atas 3x3 m sampai 3x4 m,"AC, Wifi, Air, Kamar mandi dalam, Dapur bersama, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Wajar
+5-10 menit,700000.0,Campur,Di atas 3x3 m sampai 3x4 m,"AC, Wifi, Air, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+10-20 menit,700000.0,Putra,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Listrik, Kamar mandi dalam, Perabot (kasur/lemari), Laundry, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Murah
+5-10 menit,600000.0,Campur,Sekitar 3x3 m,"Wifi, Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+Kurang dari 5 menit,580000.0,Putri,Sekitar 3x3 m,"Air, Kamar mandi dalam, Perabot (kasur/lemari), Dapur bersama, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Wajar
+Kurang dari 5 menit,300000.0,Campur,Sekitar 3x3 m,"Air, Kamar mandi dalam, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+Lebih dari 20 menit,550000.0,Campur,Sekitar 3x3 m,"Wifi, Air, Kamar mandi dalam, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+Kurang dari 5 menit,450000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian",Terawat (bersih dan tidak ada masalah),Wajar
+5-10 menit,600000.0,Campur,Lebih dari 3x4 m,"Wifi, Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+10-20 menit,600000.0,Campur,Sekitar 3x3 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor",Kurang terawat (ada kerusakan/kotor),Mahal
+5-10 menit,550000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Murah
+Kurang dari 5 menit,500000.0,Campur,Lebih dari 3x4 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Murah
+10-20 menit,800000.0,Putri,Lebih dari 3x4 m,"AC, Wifi, Air, Listrik, Kamar mandi dalam, Perabot (kasur/lemari), Dapur bersama, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Murah
+Kurang dari 5 menit,375000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+10-20 menit,575000.0,Putri,Sekitar 3x3 m,"Wifi, Air, Listrik, Kamar mandi dalam, Dapur bersama, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+5-10 menit,800000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+5-10 menit,455000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+5-10 menit,550000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Listrik, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+10-20 menit,650000.0,Putri,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Murah
+5-10 menit,700000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Listrik, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+Kurang dari 5 menit,600000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Kamar mandi dalam, Dapur bersama, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Murah
+10-20 menit,600000.0,Campur,Sekitar 3x3 m,"Air, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+5-10 menit,400000.0,Campur,Lebih dari 3x4 m,"Wifi, Air, Listrik, Perabot (kasur/lemari), Dapur bersama, Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Wajar
+5-10 menit,550000.0,Campur,Sekitar 3x3 m,Air,"Cukup (layak, ada kekurangan kecil)",Mahal
+5-10 menit,500000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Murah
+10-20 menit,1000000.0,Campur,Di atas 3x3 m sampai 3x4 m,"Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Tempat jemur pakaian, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+5-10 menit,800000.0,Campur,Lebih dari 3x4 m,"Wifi, Air, Kamar mandi dalam, Perabot (kasur/lemari), Parkir motor",Terawat (bersih dan tidak ada masalah),Wajar
+Lebih dari 20 menit,500000.0,Putra,Lebih dari 3x4 m,"Air, Kamar mandi dalam, Perabot (kasur/lemari), Laundry, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+5-10 menit,700000.0,Campur,Sekitar 3x3 m,"Wifi, Air, Listrik, Kamar mandi dalam, Perabot (kasur/lemari), Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+Lebih dari 20 menit,600000.0,Campur,Sekitar 3x3 m,"Air, Kamar mandi dalam, Parkir motor","Cukup (layak, ada kekurangan kecil)",Mahal
+5-10 menit,550000.0,Putra,Sekitar 3x3 m,"Air, Kamar mandi dalam, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Wajar
+5-10 menit,750000.0,Campur,Lebih dari 3x4 m,"Wifi, Air, Listrik, Kamar mandi dalam, Perabot (kasur/lemari), Dapur bersama, Tempat jemur pakaian, Parkir motor",Terawat (bersih dan tidak ada masalah),Murah
