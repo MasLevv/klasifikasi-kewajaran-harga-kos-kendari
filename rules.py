@@ -34,7 +34,7 @@ def turunkan_fakta(harga, fasilitas, ukuran, kondisi, jarak):
     return fakta
 
 
-# (id, syarat, atribut kesimpulan, nilai kesimpulan, CF pakar)
+# (id, syarat, atribut kesimpulan, nilai kesimpulan, CF awal heuristik)
 ATURAN = [
     # Tahap 1: menyimpulkan "isi" kos dari fasilitas, kondisi, dan ukuran (pasti, CF 1.0)
     ("I1", {"_isi_buruk": True}, "isi", "buruk", 1.0),
@@ -50,11 +50,11 @@ ATURAN = [
     ("R7", {"harga": "rendah", "isi": "buruk"}, "kelas", "Wajar", 0.50),
     ("R8", {"harga": "rendah", "isi": "sedang"}, "kelas", "Murah", 0.50),
     ("R9", {"harga": "rendah", "isi": "baik"}, "kelas", "Murah", 0.80),
-    # Tahap 2: penguat dari satu faktor
-    ("R10", {"harga": "tinggi", "ukuran": "kecil"}, "kelas", "Mahal", 0.70),
-    ("R11", {"harga": "rendah", "kondisi": "terawat"}, "kelas", "Murah", 0.70),
-    ("R12", {"harga": "rendah", "jarak": "dekat"}, "kelas", "Murah", 0.50),
-    ("R13", {"harga": "sedang", "jarak": "dekat"}, "kelas", "Wajar", 0.60),
+    # Tahap 2: aturan pendukung dengan premis lebih terbatas; CF awal lebih rendah
+    ("R10", {"harga": "tinggi", "ukuran": "kecil"}, "kelas", "Mahal", 0.30),
+    ("R11", {"harga": "rendah", "kondisi": "terawat"}, "kelas", "Murah", 0.30),
+    ("R12", {"harga": "rendah", "jarak": "dekat"}, "kelas", "Murah", 0.30),
+    ("R13", {"harga": "sedang", "jarak": "dekat"}, "kelas", "Wajar", 0.30),
 ]
 
 
@@ -75,9 +75,26 @@ def gabung_cf(cf1, cf2):
 
 
 def forward_chaining(fakta, cf_aturan=None):
-    """Menjalankan forward chaining.
-    Mengembalikan (kelas, cf kelas, cf semua kelas, aturan yang menyala, memori kerja)."""
-    cf_aturan = cf_aturan or {r[0]: r[4] for r in ATURAN}
+    """Menjalankan forward chaining dan Certainty Factor.
+    Mengembalikan (kelas, cf kelas, cf semua kelas, aturan yang menyala, memori kerja).
+    """
+    # Gunakan CF awal aturan sebagai default.
+    cf_default = {r[0]: float(r[4]) for r in ATURAN}
+
+    # Nilai slider/override menggantikan default untuk aturan terkait.
+    # Nilai 0 dipertahankan sebagai override yang valid.
+    if cf_aturan is None:
+        cf_aturan = cf_default
+    else:
+        cf_lengkap = cf_default.copy()
+        cf_lengkap.update({k: float(v) for k, v in cf_aturan.items()})
+        cf_aturan = cf_lengkap
+
+    # Validasi rentang CF.
+    for id_, nilai_cf in cf_aturan.items():
+        if not 0.0 <= nilai_cf <= 1.0:
+            raise ValueError(f"CF untuk {id_} harus berada pada rentang 0 sampai 1.")
+
     memori = dict(fakta)
     poin = memori["_poin_isi"]
     memori["_isi_buruk"] = poin <= 2
@@ -86,7 +103,7 @@ def forward_chaining(fakta, cf_aturan=None):
 
     menyala = []
     ada_baru = True
-    while ada_baru:                      # ulangi sampai tidak ada aturan baru yang menyala
+    while ada_baru:
         ada_baru = False
         for id_, syarat, attr, nilai, _ in ATURAN:
             if id_ in menyala:
@@ -94,20 +111,37 @@ def forward_chaining(fakta, cf_aturan=None):
             if all(memori.get(k) == v for k, v in syarat.items()):
                 menyala.append(id_)
                 ada_baru = True
-                if attr == "isi":        # fakta baru yang dipakai aturan tahap 2
+                if attr == "isi":
                     memori["isi"] = nilai
 
+    # Agregasikan CF positif per kelas. CF = 0 berarti tidak memberi dukungan.
     cf_kelas = {}
     for id_, syarat, attr, nilai, _ in ATURAN:
         if id_ in menyala and attr == "kelas":
-            cf = cf_aturan[id_]
-            cf_kelas[nilai] = gabung_cf(cf_kelas[nilai], cf) if nilai in cf_kelas else cf
+            cf = float(cf_aturan.get(id_, 0.0))
+            if cf <= 0.0:
+                continue
+            if nilai in cf_kelas:
+                cf_kelas[nilai] = gabung_cf(cf_kelas[nilai], cf)
+            else:
+                cf_kelas[nilai] = cf
 
+    # Tidak ada aturan kelas yang memberi dukungan positif.
     if not cf_kelas:
         return None, 0.0, cf_kelas, menyala, memori
-    kelas = max(cf_kelas, key=cf_kelas.get)
-    return kelas, cf_kelas[kelas], cf_kelas, menyala, memori
 
+    cf_tertinggi = max(cf_kelas.values())
+    kandidat = [
+        kelas for kelas, nilai_cf in cf_kelas.items()
+        if abs(nilai_cf - cf_tertinggi) < 1e-9
+    ]
+
+    # Jangan memilih kelas berdasarkan urutan dictionary jika nilai tertinggi seri.
+    if len(kandidat) != 1:
+        return None, cf_tertinggi, cf_kelas, menyala, memori
+
+    kelas = kandidat[0]
+    return kelas, cf_tertinggi, cf_kelas, menyala, memori
 
 def gabungkan(kelas_model, prob_model, kelas_aturan, cf_aturan):
     """Menggabungkan hasil model dan aturan menjadi satu keputusan."""
@@ -120,3 +154,5 @@ def gabungkan(kelas_model, prob_model, kelas_aturan, cf_aturan):
                 "keyakinan": round(float((prob_model + cf_aturan) / 2), 3)}
     return {"status": "Perlu ditinjau", "kelas": None, "keyakinan": None,
             "model": kelas_model, "aturan": kelas_aturan}
+
+
