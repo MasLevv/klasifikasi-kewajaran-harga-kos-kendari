@@ -1,9 +1,9 @@
-
 """Aplikasi demo: Klasifikasi Kewajaran Harga Kos Mahasiswa Kendari.
 
 Menggabungkan Decision Tree + KNN (machine learning) dengan
 Forward Chaining + Certainty Factor (AI klasik).
 """
+
 import json
 import sys
 from pathlib import Path
@@ -14,6 +14,7 @@ import streamlit as st
 
 BASE = Path(__file__).parent
 sys.path.insert(0, str(BASE))
+
 import rules  # noqa: E402
 
 URUTAN_KELAS = ["Murah", "Wajar", "Mahal"]
@@ -81,11 +82,8 @@ def analisis(masukan, sumber, cf_aturan):
         "harga_sewa": masukan["harga"],
         "tipe_penghuni": masukan["tipe"],
         "ukuran_kamar": masukan["ukuran"],
-        "fasilitas": (
-            ", ".join(masukan["fasilitas"])
-            if masukan["fasilitas"]
-            else "Tidak ada fasilitas"
-        ),
+        "fasilitas": ", ".join(masukan["fasilitas"])
+        if masukan["fasilitas"] else "Tidak ada fasilitas",
         "kondisi_bangunan": masukan["kondisi"],
     }])
 
@@ -97,8 +95,7 @@ def analisis(masukan, sumber, cf_aturan):
 
     if kelas_dt != kelas_knn:
         raise ValueError(
-            "Urutan kelas Decision Tree dan KNN berbeda. "
-            "Periksa artefak model."
+            "Urutan kelas Decision Tree dan KNN berbeda. Periksa artefak model."
         )
 
     p_dt = sumber["dt"].predict_proba(X)[0]
@@ -121,13 +118,10 @@ def analisis(masukan, sumber, cf_aturan):
         rules.forward_chaining(fakta, cf_aturan)
     )
 
-    # Membedakan tidak ada aturan aktif, CF nol, dan konflik CF.
+    # Bedakan: tidak ada aturan kelas aktif, CF semuanya nol, atau seri.
     aturan_kelas_aktif = [
         id_ for id_ in menyala
-        if any(
-            r[0] == id_ and r[2] == "kelas"
-            for r in rules.ATURAN
-        )
+        if any(r[0] == id_ and r[2] == "kelas" for r in rules.ATURAN)
     ]
 
     if kelas_aturan is not None:
@@ -140,10 +134,7 @@ def analisis(masukan, sumber, cf_aturan):
         alasan_aturan = "Tidak konklusif karena nilai CF tertinggi seri"
 
     keputusan = rules.gabungkan(
-        kelas_model,
-        prob_model,
-        kelas_aturan,
-        cf
+        kelas_model, prob_model, kelas_aturan, cf
     )
 
     return {
@@ -179,7 +170,7 @@ except Exception as exc:
 
 kamus = sumber["kamus"]
 
-# Periksa kelengkapan file CF.
+# Periksa bahwa file CF memiliki semua aturan klasifikasi.
 aturan_kelas_ids = [
     id_ for id_, _, attr, _, _ in rules.ATURAN
     if attr == "kelas"
@@ -192,9 +183,8 @@ cf_hilang = [
 
 if cf_hilang:
     st.error(
-        "File cf_terkalibrasi.json belum lengkap. "
-        f"Aturan yang belum memiliki nilai CF: {', '.join(cf_hilang)}. "
-        "Jalankan ulang kalibrasi CF di notebook."
+        "File cf_terkalibrasi.json belum lengkap. Aturan yang belum memiliki "
+        f"nilai CF: {', '.join(cf_hilang)}. Jalankan ulang kalibrasi CF di notebook."
     )
     st.stop()
 
@@ -204,9 +194,9 @@ with st.sidebar:
     st.header("Ubah nilai CF aturan")
 
     st.caption(
-        "Slider mengatur kekuatan dukungan setiap aturan. "
-        "Nilai 0 berarti aturan tidak memberikan dukungan terhadap kelas. "
-        "Nilai awal berasal dari cf_terkalibrasi.json."
+        "Slider mengatur kekuatan dukungan setiap aturan. Nilai 0 berarti "
+        "aturan tidak memberikan dukungan terhadap kelas. Nilai awal berasal "
+        "dari cf_terkalibrasi.json."
     )
 
     cf_aturan = dict(sumber["cf"])
@@ -215,9 +205,7 @@ with st.sidebar:
         if attr != "kelas":
             continue
 
-        nilai_default = float(
-            sumber["cf"].get(id_, cf_awal)
-        )
+        nilai_default = float(sumber["cf"].get(id_, cf_awal))
 
         cf_aturan[id_] = st.slider(
             rules.teks_aturan(id_),
@@ -229,8 +217,8 @@ with st.sidebar:
         )
 
     st.caption(
-        "Untuk memuat file CF baru setelah mengganti JSON, "
-        "restart aplikasi atau bersihkan cache Streamlit."
+        "Untuk memuat file CF baru setelah mengganti JSON, restart aplikasi "
+        "atau bersihkan cache Streamlit."
     )
 
 
@@ -238,9 +226,8 @@ with st.sidebar:
 st.title("🏠 Kewajaran Harga Kos Mahasiswa Kendari")
 
 st.caption(
-    "Klasifikasi Murah / Wajar / Mahal dengan Decision Tree dan KNN, "
-    "dipadukan dengan Forward Chaining dan Certainty Factor. "
-    "Proyek Final Kecerdasan Buatan."
+    "Klasifikasi Murah / Wajar / Mahal dengan Decision Tree dan KNN, dipadukan "
+    "dengan Forward Chaining dan Certainty Factor. Proyek Final Kecerdasan Buatan."
 )
 
 
@@ -291,6 +278,7 @@ with st.form("form_kos"):
 
     dikirim = st.form_submit_button("Analisis")
 
+
 if dikirim:
     st.session_state["masukan"] = {
         "harga": int(harga),
@@ -311,9 +299,7 @@ else:
     hasil = analisis(masukan, sumber, cf_aturan)
     kp = hasil["keputusan"]
 
-    if not (
-        HARGA_MIN_DATA <= masukan["harga"] <= HARGA_MAKS_DATA
-    ):
+    if not (HARGA_MIN_DATA <= masukan["harga"] <= HARGA_MAKS_DATA):
         st.warning(
             "Harga ini berada di luar rentang data latih "
             f"(Rp{HARGA_MIN_DATA:,} sampai Rp{HARGA_MAKS_DATA:,}), "
@@ -332,8 +318,7 @@ else:
         st.warning(
             f"**Perlu ditinjau.** Model menilai **{kp['model']}**, "
             f"sedangkan aturan menilai **{kp['aturan']}**. "
-            "Dua pendekatan memberi hasil berbeda, "
-            "jadi sistem tidak memaksakan satu kesimpulan."
+            "Dua pendekatan memberi hasil berbeda, jadi sistem tidak memaksakan satu kesimpulan."
         )
 
     else:
@@ -344,8 +329,7 @@ else:
         )
 
     st.caption(
-        "Skor dukungan sistem bukan probabilitas statistik "
-        "bahwa hasil prediksi benar."
+        "Skor dukungan sistem bukan probabilitas statistik bahwa hasil prediksi benar."
     )
 
     kolom_model, kolom_aturan = st.columns(2)
@@ -372,8 +356,7 @@ else:
         st.subheader("Forward chaining dan CF")
 
         st.write(
-            f"Isi kos (fasilitas, kondisi, ukuran): "
-            f"**{hasil['isi']}**"
+            f"Isi kos (fasilitas, kondisi, ukuran): **{hasil['isi']}**"
         )
 
         if hasil["kelas_aturan"] is not None:
@@ -400,9 +383,7 @@ else:
             st.dataframe(tabel_cf)
 
         else:
-            st.caption(
-                "Belum ada kelas yang memperoleh dukungan CF positif."
-            )
+            st.caption("Belum ada kelas yang memperoleh dukungan CF positif.")
 
         with st.expander("Aturan yang menyala"):
             if hasil["menyala"]:
@@ -420,8 +401,10 @@ else:
                             f"- {rules.teks_aturan(id_)} "
                             f"(CF {nilai_cf:.2f}; {status_cf})"
                         )
+
                     else:
                         st.write(f"- {rules.teks_aturan(id_)}")
+
             else:
                 st.write("Tidak ada aturan yang aktif.")
 
@@ -435,14 +418,14 @@ with st.expander("Tentang sistem dan batasannya"):
         "- Data berasal dari **126 responden** survei mahasiswa di Kendari "
         "(anonim, tanpa identitas responden maupun pemilik kos) dan hanya "
         "dipakai untuk keperluan akademik.\n"
-        "- Label Murah, Wajar, dan Mahal adalah **persepsi responden**, "
-        "bukan standar harga resmi.\n"
-        "- Sampel tidak acak dan relatif kecil, sehingga hasil tidak "
-        "mewakili seluruh mahasiswa Kendari.\n"
-        "- Bobot fasilitas dan CF awal merupakan heuristik perancang; "
-        "CF akhir dikalibrasi menggunakan data latih.\n"
-        "- Apabila hasil aturan tidak konklusif, sistem menampilkan "
-        "hasil Machine Learning tanpa memaksakan kesimpulan aturan.\n"
+        "- Label Murah, Wajar, dan Mahal adalah **persepsi responden**, bukan "
+        "standar harga resmi.\n"
+        "- Sampel tidak acak dan relatif kecil, sehingga hasil tidak mewakili "
+        "seluruh mahasiswa Kendari.\n"
+        "- Bobot fasilitas dan CF awal merupakan heuristik perancang; CF akhir "
+        "dikalibrasi menggunakan data latih.\n"
+        "- Apabila hasil aturan tidak konklusif, sistem menampilkan hasil "
+        "Machine Learning tanpa memaksakan kesimpulan aturan.\n"
         "- Hasil ini hanya alat bantu pertimbangan, **bukan keputusan**. "
         "Bandingkan juga dengan kondisi nyata dan penawaran kos lain."
     )
